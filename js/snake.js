@@ -81,11 +81,17 @@ function eatFood(snake, food) {
  * 在画布上绘制蛇
  * @param {CanvasRenderingContext2D} ctx - 画布上下文
  * @param {Array} snake - 蛇身数组
+ * @param {string|null} activeBuff - 当前激活的 buff 类型（"speed" 或 null）
  */
-function drawSnake(ctx, snake) {
+function drawSnake(ctx, snake, activeBuff) {
     snake.forEach((segment, index) => {
-        // 蛇头颜色深一些
-        ctx.fillStyle = index === 0 ? "#2ecc71" : "#27ae60";
+        if (index === 0) {
+            // 蛇头：加速时变金色，正常时深绿
+            ctx.fillStyle = activeBuff === "speed" ? "#f7c948" : "#2ecc71";
+        } else {
+            // 身体：加速时浅金色，正常时绿色
+            ctx.fillStyle = activeBuff === "speed" ? "#f0b830" : "#27ae60";
+        }
         ctx.fillRect(
             segment.x * GRID_SIZE + 1,
             segment.y * GRID_SIZE + 1,
